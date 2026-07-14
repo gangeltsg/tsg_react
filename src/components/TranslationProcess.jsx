@@ -45,7 +45,7 @@ export default function TranslationProcess() {
 
         <div className="text-center mt-10">
           <a
-            href="#hero-form"
+            href="/quote"
             className="inline-flex items-center justify-center px-8 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-md transition-colors"
           >
             Get Started Today

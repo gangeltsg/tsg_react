@@ -1,4 +1,5 @@
 import { useLanguage } from '../context/LanguageContext'
+import TranslatorMap from './TranslatorMap'
 
 const StarIcon = () => (
   <svg className="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
@@ -6,12 +7,22 @@ const StarIcon = () => (
   </svg>
 )
 
-export default function TrustBar() {
+// `config` is supplied by the landing builder; on HomePage it is undefined,
+// so the title/description/map extras stay hidden and behavior is unchanged.
+export default function TrustBar({ config = {} }) {
   const { t } = useLanguage()
+  const { title = '', description = '', showMap = false } = config
 
   return (
     <div className="bg-gray-50 border-y border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        {(title || description) && (
+          <div className="text-center mb-5">
+            {title && <h2 className="text-xl font-bold text-navy-900">{title}</h2>}
+            {description && <p className="mt-1 text-sm text-gray-500 max-w-2xl mx-auto">{description}</p>}
+          </div>
+        )}
+
         <div className="flex flex-wrap justify-center items-center gap-6 lg:gap-12">
           {/* ATA Member */}
           <div className="flex items-center gap-3">
@@ -67,6 +78,12 @@ export default function TrustBar() {
             </div>
           </div>
         </div>
+
+        {showMap && (
+          <div className="mt-6 rounded-xl overflow-hidden border border-gray-200">
+            <TranslatorMap />
+          </div>
+        )}
       </div>
     </div>
   )

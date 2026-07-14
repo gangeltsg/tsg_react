@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 
 export default function AboutSection() {
@@ -20,12 +21,12 @@ export default function AboutSection() {
               {t('about.description2')}
             </p>
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <a
-                href="#hero-form"
+              <Link
+                to="/quote"
                 className="inline-flex items-center justify-center px-6 py-3 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-md transition-colors text-sm"
               >
                 {t('about.btn1')}
-              </a>
+              </Link>
               <a
                 href="#services"
                 className="inline-flex items-center justify-center px-6 py-3 border-2 border-brand-500 text-brand-500 hover:bg-brand-50 font-semibold rounded-md transition-colors text-sm"

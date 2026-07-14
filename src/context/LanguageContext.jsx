@@ -4,10 +4,10 @@ import { es } from '../locales/es'
 
 const translations = { en, es }
 
-const LanguageContext = createContext()
+export const LanguageContext = createContext()
 
-export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState('en')
+export function LanguageProvider({ children, initialLang = 'en' }) {
+  const [lang, setLang] = useState(initialLang)
 
   const toggleLang = () => setLang((l) => (l === 'en' ? 'es' : 'en'))
 

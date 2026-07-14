@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 
 export default function FeaturesSection() {
@@ -29,18 +30,18 @@ export default function FeaturesSection() {
             </ul>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <a
-                href="#hero-form"
+              <Link
+                to="/order"
                 className="inline-flex items-center justify-center px-6 py-3 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-md transition-colors text-sm"
               >
                 {t('features.btn1')}
-              </a>
-              <a
-                href="#hero-form"
+              </Link>
+              <Link
+                to="/quote"
                 className="inline-flex items-center justify-center px-6 py-3 border-2 border-white text-white hover:bg-white/10 font-semibold rounded-md transition-colors text-sm"
               >
                 {t('features.btn2')}
-              </a>
+              </Link>
             </div>
           </div>
 

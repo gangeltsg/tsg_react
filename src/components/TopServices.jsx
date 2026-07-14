@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 
 const SERVICE_ICONS = [
@@ -44,15 +45,15 @@ export default function TopServices() {
               </div>
               <h3 className="font-bold text-navy-900 text-base mb-2">{service.title}</h3>
               <p className="text-gray-500 text-sm leading-relaxed flex-1">{service.description}</p>
-              <a
-                href="#hero-form"
+              <Link
+                to="/order"
                 className="inline-flex items-center gap-1 text-brand-500 text-sm font-semibold mt-4 hover:text-brand-600 transition-colors"
               >
                 Learn more
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
-              </a>
+              </Link>
             </div>
           ))}
         </div>

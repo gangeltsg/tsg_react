@@ -1,4 +1,15 @@
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
+import logo from '../assets/images/logo.webp'
+
+const NAV_LINKS = [
+  { label: (t) => t('nav.home'),            to: '/' },
+  { label: () => 'Los Angeles',              to: '/los-angeles' },
+  { label: (t) => t('nav.certifiedTranslations'), href: '/#services' },
+  { label: (t) => t('nav.getQuote'),         to: '/quote' },
+  { label: () => 'New Order',               to: '/order' },
+  { label: (t) => t('nav.pricing'),          href: '/#faq' },
+]
 
 const SocialLinks = [
   {
@@ -51,7 +62,6 @@ const SocialLinks = [
 
 export default function Footer() {
   const { t } = useLanguage()
-  const links = t('footer.links')
 
   return (
     <footer className="bg-navy-900 text-white">
@@ -60,10 +70,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 py-12">
           {/* Brand */}
           <div className="lg:col-span-1 space-y-4">
-            <div className="flex items-center gap-1">
-              <span className="text-xl font-black text-white">The</span>
-              <span className="text-xl font-black text-brand-500">Spanish</span>
-              <span className="text-xl font-black text-white">Group</span>
+            <div className="leading-none">
+              <img
+                src={logo}
+                alt="Certified Translations Near Me"
+                className="h-14 w-auto"
+              />
             </div>
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
               Professional certified translation services in 120+ languages. Fast, accurate, and guaranteed acceptance.
@@ -107,14 +119,23 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="font-bold text-white">{t('footer.siteNavigation')}</h4>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
-              {Array.isArray(links) && links.map((link, i) => (
+              {NAV_LINKS.map((link, i) => (
                 <li key={i}>
-                  <a
-                    href="#"
-                    className="text-sm text-gray-400 hover:text-brand-500 transition-colors"
-                  >
-                    {link}
-                  </a>
+                  {link.to ? (
+                    <Link
+                      to={link.to}
+                      className="text-sm text-gray-400 hover:text-brand-500 transition-colors"
+                    >
+                      {link.label(t)}
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      className="text-sm text-gray-400 hover:text-brand-500 transition-colors"
+                    >
+                      {link.label(t)}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

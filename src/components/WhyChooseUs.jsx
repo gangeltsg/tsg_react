@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 
 export default function WhyChooseUs() {
@@ -35,24 +36,24 @@ export default function WhyChooseUs() {
 
         {/* CTA buttons */}
         <div className="flex flex-wrap justify-center gap-4">
-          <a
-            href="#hero-form"
+          <Link
+            to="/quote"
             className="inline-flex items-center justify-center px-8 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-md transition-colors"
           >
             {t('whyChooseUs.btn1')}
-          </a>
+          </Link>
           <a
             href="#faq"
             className="inline-flex items-center justify-center px-8 py-3.5 border-2 border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white font-bold rounded-md transition-colors"
           >
             {t('whyChooseUs.btn2')}
           </a>
-          <a
-            href="#hero-form"
+          <Link
+            to="/order"
             className="inline-flex items-center justify-center px-8 py-3.5 border-2 border-brand-500 text-brand-500 hover:bg-brand-50 font-bold rounded-md transition-colors"
           >
             {t('whyChooseUs.btn3')}
-          </a>
+          </Link>
         </div>
       </div>
     </section>
