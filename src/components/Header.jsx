@@ -55,12 +55,6 @@ export default function Header() {
               {t('nav.langSwitch')}
             </button>
             <Link
-              to="/page-builder"
-              className="px-3 text-xs font-medium text-brand-400 hover:text-white transition-colors"
-            >
-              Page Builder
-            </Link>
-            <Link
               to="/login"
               className="pl-3 text-xs font-medium text-gray-300 hover:text-white transition-colors"
             >

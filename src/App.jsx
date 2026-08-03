@@ -69,7 +69,6 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="/page-builder" element={<PageBuilderPage />} />
 
           {/* Public landing pages built in /admin/builder, served by slug */}
           <Route path="/p/:slug" element={<LandingPage />} />
